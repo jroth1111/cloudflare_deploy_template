@@ -1,0 +1,58 @@
+# Cloudflare Workers configuration (API service)
+
+name = "example-api"
+main = "apps/server/dist/index.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Non-sensitive vars can be set here or via --var during deploy
+[vars]
+# APP_URL = "http://localhost:3001"
+# API_URL = "http://localhost:3000"
+# CORS_ORIGIN = "http://localhost:3001"
+# APP_ENV = "development"
+
+# Production environment
+[env.production]
+[[env.production.kv_namespaces]]
+binding = "CACHE"
+id = "your-cache-kv-namespace-id"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "example-db"
+database_id = "your-d1-database-id"
+migrations_dir = "packages/db/src/migrations"
+
+[[env.production.r2_buckets]]
+binding = "STORAGE"
+bucket_name = "example-storage"
+
+[env.production.triggers]
+crons = ["0 2 * * *"]
+
+[env.production.vars]
+APP_ENV = "production"
+
+# Development environment
+[env.development]
+[[env.development.kv_namespaces]]
+binding = "CACHE"
+id = "your-cache-kv-namespace-id"
+
+[[env.development.d1_databases]]
+binding = "DB"
+database_name = "example-db"
+database_id = "your-d1-database-id"
+migrations_dir = "packages/db/src/migrations"
+
+[[env.development.r2_buckets]]
+binding = "STORAGE"
+bucket_name = "example-storage-dev"
+
+[env.development.vars]
+APP_ENV = "development"
+
+[build]
+command = "bun run --cwd apps/server build"
+cwd = "."

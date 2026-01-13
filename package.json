@@ -1,0 +1,21 @@
+{
+	"name": "cloudflare-deploy-template",
+	"private": true,
+	"type": "module",
+	"workspaces": ["apps/*", "packages/*"],
+	"scripts": {
+		"typecheck": "tsc -p scripts/tsconfig.json",
+		"dev": "concurrently -k \"wrangler dev --config wrangler.toml --env development\" \"bun --cwd apps/web run dev\"",
+		"dev:doctor": "bun scripts/dev-doctor.ts",
+		"cf:bootstrap": "bun scripts/cf-bootstrap.ts --env production",
+		"smoke-test": "bun scripts/smoke-test.ts"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^4.20240208",
+		"@types/node": "^20.17.0",
+		"concurrently": "^9.1.0",
+		"dotenv": "^16.4.7",
+		"typescript": "^5.7.3",
+		"zod": "^4.1.13"
+	}
+}

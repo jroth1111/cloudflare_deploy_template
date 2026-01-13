@@ -1,0 +1,9 @@
+node_modules
+bun.lockb
+bun.lock
+.dev.vars
+.env
+.DS_Store
+apps/**/dist
+dist
+.wrangler.*.toml

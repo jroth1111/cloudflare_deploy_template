@@ -1,0 +1,8 @@
+{
+	"name": "example-db",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"drizzle-orm": "^0.38.0"
+	}
+}

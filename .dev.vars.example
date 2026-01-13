@@ -1,0 +1,17 @@
+# Web build
+VITE_API_URL=http://localhost:3000
+
+# URLs (auto-injected in production by the deploy script)
+APP_URL=http://localhost:3001
+API_URL=http://localhost:3000
+CORS_ORIGIN=http://localhost:3001
+
+# App environment
+APP_ENV=development
+
+# Secrets (example placeholders)
+APP_SECRET=
+
+# Add your own secrets below
+# AUTH_SECRET=
+# THIRD_PARTY_API_KEY=
